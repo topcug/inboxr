@@ -24,6 +24,8 @@ The mock agent follows a script. It needs no API key. The default checks look fo
 
 To compare two agents, give both the same `scenario.json`. The seed helps generate similar data, but IDs and some message text can change between runs.
 
+![Inboxr generates sample messages and meetings, adds a task and its success criteria, then records the agent’s actions in a report.](assets/inboxr_pipeline_overview.svg)
+
 ## Try another task
 
 ```bash
@@ -58,6 +60,8 @@ inboxr eval --scenario scenario.json --agent "anthropic:$ANTHROPIC_MODEL" --ui
 ```
 
 `--ui` opens the report when the test ends. To ask a model to grade the answer, add `--judge "openai:$OPENAI_MODEL"` or `--judge "anthropic:$ANTHROPIC_MODEL"`. Model calls send the task and relevant messages to the provider and may incur charges.
+
+![The agent reads the task, calls a tool and uses the result to decide what to do next. Inboxr scores the run when the agent finishes or reaches the step limit.](assets/inboxr_eval_loop_detail.svg)
 
 ## What happens when a calendar worker stops?
 
