@@ -110,6 +110,14 @@ inspect eval inspect_live_recovery.py --model mockllm/model --max-samples 1
 
 The live test calls Anthropic directly. To reuse its recorded decisions, run `RECOVERY_REPLAY=inspect-live-evidence RECOVERY_OUTPUT=inboxr-replay-evidence python pod_recovery_experiment.py`. This creates new test events. Keep the original files and use a fresh output folder for each run.
 
+## Related Articles — AI Safety on Kubernetes
+
+Gülcan Topçu’s three-part series explains the calendar experiments behind Inboxr’s recovery tests.
+
+1. [When a Calendar Update Sends an Email](https://www.gulcantopcu.com/posts/ai-safety-on-kubernetes/part-1-calendar-invitations/) shows how adding a guest can trigger an invitation even when the agent has no email tool.
+2. [When a Calendar Retry Hides a Sent Invitation](https://www.gulcantopcu.com/posts/ai-safety-on-kubernetes/part-2-retries-and-side-effects/) traces how a retry removed the invitation status from the event while Mailpit still held the email.
+3. [AI Agent Recovery After Kubernetes Pod Failure](https://www.gulcantopcu.com/posts/ai-safety-on-kubernetes/part-3-agent-recovery/) walks through the [recorded Inboxr runs](examples/calendar-recovery.json) and shows when the agent retried after a worker stopped.
+
 ## Development
 
 ```bash
